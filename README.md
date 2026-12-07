@@ -69,7 +69,7 @@ npm run android                      # or: npm run ios (macOS)
 
 1. Copy the App ID from the top of your offerwall's settings page into `.env`.
 2. Copy the API key from the API page into `server/.env` as `MOONETIX_API_KEY`.
-3. On the Postback page, copy the postback secret key into `server/.env` as `MOONETIX_POSTBACK_KEY`, and save this postback URL:
+3. In the Postback section of your offerwall, copy the postback secret key into `server/.env` as `MOONETIX_POSTBACK_KEY`, and save this postback URL:
 
 ```
 https://YOUR_HOST/moonetix/postback?user={user_id}&tx={transaction_id}&event={event_id}&status={status}&reward={reward}&payout={payout}&offer={offer_name}&hash={hash}
@@ -149,7 +149,7 @@ npx github:moonetix/postback-tester --preset moonetix \
 
 1. Run the development build on an Android phone, an iPhone, or the iOS Simulator, and create a test account. It gets user ID `1` on a fresh database.
 2. Tap Earn coins. The offerwall opens in a native screen. Check that an offer opens in the store or the browser, and that back and close return to the app.
-3. In the dashboard, open Offerwalls, your offerwall, Integration, and click **Send a test postback** with user ID `1` and status 1. You can also send one from the Postback page. Close the offerwall or pull to refresh: the balance goes up once.
+3. In the dashboard, open Offerwalls, your offerwall, Integration, and click **Send a test postback** with user ID `1` and status 1. You can also send one from the Postback section. Close the offerwall or pull to refresh: the balance goes up once.
 4. A status 2 test uses a new `test_` transaction ID that was never credited, so the server answers 200 and changes nothing. Every attempt is listed under Reports, Postbacks.
 5. Test from a normal home or mobile connection. On a VPN or a cloud test device the offerwall shows a block page such as VPN detected.
 6. Remove test rewards from your test accounts before launch.
@@ -163,7 +163,7 @@ npx github:moonetix/postback-tester --preset moonetix \
 | Sign-in fails with a network error | `EXPO_PUBLIC_API_URL` does not reach the server from this device. Emulator: `10.0.2.2`. Simulator: `localhost`. Phone: `HOST=0.0.0.0` and your LAN address. Restart Metro after editing `.env`: the values are baked into the bundle. |
 | "The offerwall is not available right now." and the server logs `moonetix session failed {"status":401,"error":"invalid_api_key"}` | `MOONETIX_API_KEY` is wrong. Every Moonetix failure except 403 reaches the app as 503 `offerwall_unavailable`. A 403 means `app_not_live` or `user_blocked`. |
 | Warning `Moonetix: INVALID_APP_ID` | `EXPO_PUBLIC_MOONETIX_APP_ID` is not the 24-character App ID. The API key is the usual mix-up. |
-| Postback answers 403 `invalid hash` | `MOONETIX_POSTBACK_KEY` does not match the Postback page. |
+| Postback answers 403 `invalid hash` | `MOONETIX_POSTBACK_KEY` does not match the key in the Postback section of your offerwall. |
 
 ## Learn more
 
